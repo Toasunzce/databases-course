@@ -1,0 +1,122 @@
+@startuml
+hide methods
+hide stereotypes
+skinparam linetype polyline
+skinparam nodesep 70
+skinparam ranksep 90
+left to right direction
+
+entity "Users" as users {
+  Email
+  Password
+  FullName
+  Phone
+  IsActive
+  RegisteredAt
+  LastLoginAt
+}
+
+entity "Roles" as roles {
+  Name
+  Description
+}
+
+entity "ActionLog" as action_log {
+  ActionType
+  AffectedEntity
+  Details
+  IpAddress
+  Timestamp
+}
+
+entity "Clients" as clients {
+  Address
+  Discount
+  RegisteredAt
+}
+
+entity "Vehicles" as vehicles {
+  Make
+  Model
+  Year
+  VIN
+  LicensePlate
+  Mileage
+}
+
+entity "Mechanics" as mechanics {
+  Specialization
+  HireDate
+  HourlyRate
+}
+
+entity "Services" as services {
+  Name
+  Category
+  BasePrice
+  Duration
+}
+
+entity "Parts" as parts {
+  Name
+  ArticleNumber
+  Price
+  StockQuantity
+}
+
+entity "Suppliers" as suppliers {
+  Name
+  Phone
+  Email
+  Address
+}
+
+entity "WorkOrders" as work_orders {
+  Status
+  OpenedAt
+  ClosedAt
+  TotalCost
+}
+
+entity "Payment" as payment {
+  IssuedAt
+  AmountDue
+  PaymentStatus
+  PaidAt
+}
+
+' ---- Группировка для более аккуратного лэйаута ----
+together {
+  entity users
+  entity roles
+  entity action_log
+}
+
+together {
+  entity clients
+  entity vehicles
+}
+
+together {
+  entity suppliers
+  entity parts
+}
+
+' ---- Связи ----
+
+users ||--o| clients        : "1:1"
+users ||--o| mechanics      : "1:1"
+users ||--o{ action_log     : "1:M"
+users }o--o{ roles          : "M:M"
+
+clients ||--o{ vehicles     : "1:M"
+vehicles ||--o{ work_orders : "1:M"
+mechanics ||--o{ work_orders : "1:M"
+
+suppliers ||--o{ parts      : "1:M"
+
+work_orders }o--o{ services : "M:M\n(quantity, price at order time)"
+work_orders }o--o{ parts    : "M:M\n(quantity, price at order time)"
+
+work_orders ||--o| payment  : "1:1"
+@enduml
