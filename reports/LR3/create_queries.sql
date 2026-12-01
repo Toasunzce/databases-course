@@ -85,7 +85,7 @@ CREATE TABLE Vehicles (
     FOREIGN KEY (client_id) REFERENCES Clients (id),
     CONSTRAINT chk_vehicle_year
         CHECK (year >= 1950)
-)
+);
 
 -- 7. Mechanics
 
@@ -98,7 +98,7 @@ CREATE TABLE Mechanics (
 
     PRIMARY KEY (id),
     FOREIGN KEY (user_id) REFERENCES Users (id)
-)
+);
 
 -- 8. Services
 
@@ -112,7 +112,7 @@ CREATE TABLE Services (
     PRIMARY KEY (id),
     CONSTRAINT chk_base_price
         CHECK (base_price >= 0)
-)
+);
 
 -- 10. Suppliers
 
